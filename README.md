@@ -90,7 +90,7 @@ Online AI client
   Calls tools, gets results back
 ```
 
-1. Install the app and follow the guided setup.
+1. Install the app with the setup wizard or from the command line.
 2. Setup checks each part: system, Tailscale, Tailscale login, OpenSSH, desktop engine, gateway, public access, autostart, and dashboard.
 3. The gateway starts on port 8766 and requires a bearer token for every call.
 4. Public access uses Tailscale Funnel, so the AI can reach your PC from outside your network without opening router ports.
@@ -99,18 +99,56 @@ Online AI client
 
 Closing the app window leaves the gateway running. **Stop gateway** stops it for the current session. Autostart can start the gateway in the background when you sign in to Windows, reusing the same public address and token.
 
-## Install
+## Two ways to install
 
-1. Download [`NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe`](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) ([latest release](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest)).
-2. Run it. A normal install does not need administrator rights.
-3. Open the app from the Start menu.
-4. Follow the steps on the left, one button per step.
-5. On the Tailscale page, select **Install / detect**. The app checks for an existing installation, or downloads and verifies the official MSI before Windows asks for administrator approval.
+Download [`NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe`](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) ([latest release](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest)). A normal install does not need administrator rights. The same file installs the app either way.
+
+### GUI
+
+1. Double-click the setup EXE and follow the wizard.
+2. Open **NTXM Remote Desktop MCP** from the Start menu.
+3. Follow the steps on the left, one button per step.
+4. On the Tailscale page, select **Install / detect**. The app checks for an existing installation, or downloads and verifies the official MSI before Windows asks for administrator approval.
+5. Open **Connect your AI**, copy the setup prompt or the address and token, and paste them into your AI client.
+
+### Command line
+
+In PowerShell, from the folder that contains the setup EXE:
+
+```powershell
+$setup = ".\NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe"
+& $setup start setup
+& $setup doctor
+& $setup network install
+& $setup network login
+& $setup desktop install
+& $setup gateway start
+& $setup gateway test
+& $setup connection --show-token
+```
+
+`start setup` installs without opening the wizard, then prints the remaining steps. `connection --show-token` prints the address and the bearer token. Keep the token private.
+
+After install, `ntxm-remote.exe` is in the install folder, `%LOCALAPPDATA%\Programs\NTXM Remote Desktop MCP`. Day-to-day commands:
+
+```powershell
+$cli = "$env:LOCALAPPDATA\Programs\NTXM Remote Desktop MCP\ntxm-remote.exe"
+& $cli gateway status
+& $cli gateway start
+& $cli gateway stop
+& $cli gateway test
+& $cli connection
+& $cli autostart on
+& $cli autostart off
+& $cli help
+```
+
+`gateway serve` runs the gateway in the foreground. `connection` shows the address without the token. Add `--show-token` only when you need to copy it.
 
 SHA-256 for version 1.0.2:
 
 ```text
-2aaf9510eaea7dc977bd1240aef4f5e59f13fcd20fbe3a934ee0252321f71225
+8666dfc26958d44435cfeacccd77c333db70cf5cba96f3b2a697ae6d841d9558
 ```
 
 ## Connect your AI
@@ -150,15 +188,6 @@ Keep the token private. Anyone with the address and token can use your desktop t
 - An AI client that supports remote MCP connectors
 - A Tailscale account for login and the Funnel public address
 - Optional: OpenSSH Server for direct SSH access
-
-## Command line
-
-`ntxm-remote.exe` is included in the Windows installer.
-
-| Option | Description |
-|---|---|
-| `--autostart` | Run the gateway in the background at sign-in |
-| `--gateway-only` | Run the gateway without a window |
 
 ## Limits
 
