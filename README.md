@@ -1,8 +1,8 @@
 # NTXM Remote Desktop MCP
 
-<a href="https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52"><img src="screenshots/launch.gif" width="100%" alt="NTXM Remote Desktop MCP launch video"></a>
+<img src="screenshots/launch.gif" width="100%" alt="NTXM Remote Desktop MCP launch video">
 
-<p align="center"><a href="https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52">▶ Watch the full launch video (2:15, with sound)</a></p>
+<p align="center"><a href="#full-launch-video">▶ Watch the full launch video with sound</a></p>
 
 <div align="center">
 
@@ -243,3 +243,9 @@ Keep the token private. Anyone with the address and token can use your machine t
 Proprietary and free to use. Not open source. © 2026 ntxm.org. See [LICENSE](./LICENSE).
 
 Contact: [contact@ntxm.org](mailto:contact@ntxm.org) · [https://www.ntxm.org](https://www.ntxm.org)
+
+## Full launch video
+
+https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52
+
+
