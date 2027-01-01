@@ -6,7 +6,7 @@
 
 <div align="center">
 
-**v1.0.2** · Windows 10/11 and Linux servers (x86_64) · Free to use
+**v1.0.3** · Windows 10/11 and Linux servers (x86_64) · Free to use
 
 [Windows installer](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) · [Linux install script](#linux-server-ubuntu--debian) · [Latest release](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest) · [ntxm.org](https://www.ntxm.org)
 
@@ -43,7 +43,7 @@ The GUI is Windows-only. Linux uses the command-line interface.
 | Platform | Role | Install artifact | Details |
 | -------- | ---- | ---------------- | ------- |
 | **Windows 10/11** (64-bit) | GUI app + CLI; full desktop control | [`NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe`](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) | [Two ways to install](#install-on-windows) |
-| **Linux x86_64** (Ubuntu 22.04/24.04, Debian 12) | CLI only; headless server | [`install.sh`](./install.sh) or [`ntxm-remote_1.0.2-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote_1.0.2-1_amd64.deb) or [`ntxm-remote-linux-x86_64.tar.gz`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote-linux-x86_64.tar.gz) | [Linux server](#linux-server-ubuntu--debian) |
+| **Linux x86_64** (Ubuntu 22.04/24.04, Debian 12) | CLI only; headless server | [`install.sh`](./install.sh) or [`ntxm-remote_1.0.3-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.3/ntxm-remote_1.0.3-1_amd64.deb) or [`ntxm-remote-linux-x86_64.tar.gz`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.3/ntxm-remote-linux-x86_64.tar.gz) | [Linux server](#linux-server-ubuntu--debian) |
 
 ARM64 Linux builds: coming soon.
 
@@ -164,7 +164,7 @@ Install with:
 curl -fsSL https://raw.githubusercontent.com/techxcelerate/remote-desktop-mcp/main/install.sh | sh
 ```
 
-(x86_64). Or download [`ntxm-remote_1.0.2-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote_1.0.2-1_amd64.deb) from the [v1.0.2](https://github.com/techxcelerate/remote-desktop-mcp/releases/tag/v1.0.2) release and run `sudo apt install ./ntxm-remote_1.0.2-1_amd64.deb`. Or use [`ntxm-remote-linux-x86_64.tar.gz`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote-linux-x86_64.tar.gz) from the same release. ARM64 (aarch64) build: coming soon.
+(x86_64). Or download [`ntxm-remote_1.0.3-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.3/ntxm-remote_1.0.3-1_amd64.deb) from the [v1.0.3](https://github.com/techxcelerate/remote-desktop-mcp/releases/tag/v1.0.3) release and run `sudo apt install ./ntxm-remote_1.0.3-1_amd64.deb`. Or use [`ntxm-remote-linux-x86_64.tar.gz`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.3/ntxm-remote-linux-x86_64.tar.gz) from the same release. ARM64 (aarch64) build: coming soon.
 
 The Linux server runs from the command line only (no screen required). Quick start:
 

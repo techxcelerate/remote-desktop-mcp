@@ -60,15 +60,57 @@ for candidate in "$tmpdir/ntxm-remote" "$tmpdir/"*/ntxm-remote; do
 done
 [ -n "$binary" ] || die "The archive did not contain ntxm-remote."
 
+resolve_path() {
+  if command -v readlink >/dev/null 2>&1; then
+    readlink -f "$1" 2>/dev/null && return 0
+  fi
+  if command -v realpath >/dev/null 2>&1; then
+    realpath "$1" 2>/dev/null && return 0
+  fi
+  printf '%s\n' "$1"
+}
+
+warn_existing_copies() {
+  dest="$1"
+  dest_real="$(resolve_path "$dest/ntxm-remote" 2>/dev/null || printf '%s' "$dest/ntxm-remote")"
+  found=0
+  seen=""
+  oldifs=$IFS
+  IFS=:
+  for dir in $PATH; do
+    [ -n "$dir" ] || dir=.
+    candidate="$dir/ntxm-remote"
+    if [ ! -e "$candidate" ]; then
+      continue
+    fi
+    real="$(resolve_path "$candidate")"
+    case ":$seen:" in
+      *:"$real":*) continue ;;
+    esac
+    seen="$seen:$real"
+    if [ "$real" != "$dest_real" ]; then
+      printf 'Warning: ntxm-remote is already installed at %s\n' "$candidate" >&2
+      found=1
+    fi
+  done
+  IFS=$oldifs
+  if [ "$found" -eq 1 ]; then
+    printf 'Warning: installing another copy can leave different ntxm-remote binaries on PATH.\n' >&2
+  fi
+}
+
 if [ "$(id -u)" -eq 0 ]; then
+  warn_existing_copies "$PREFIX"
   install -d "$PREFIX"
   install -m 0755 "$binary" "$PREFIX/ntxm-remote"
   printf 'Installed %s/ntxm-remote\n' "$PREFIX"
 elif [ -w "$PREFIX" ]; then
+  warn_existing_copies "$PREFIX"
   install -m 0755 "$binary" "$PREFIX/ntxm-remote"
   printf 'Installed %s/ntxm-remote\n' "$PREFIX"
 else
   dest="${HOME}/.local/bin"
+  warn_existing_copies "$dest"
   install -d "$dest"
   install -m 0755 "$binary" "$dest/ntxm-remote"
   PREFIX="$dest"
@@ -77,6 +119,28 @@ else
     *:"$dest":*) ;;
     *) printf 'Add %s to PATH.\n' "$dest" ;;
   esac
+fi
+
+copies=0
+seen=""
+oldifs=$IFS
+IFS=:
+for dir in $PATH; do
+  [ -n "$dir" ] || dir=.
+  candidate="$dir/ntxm-remote"
+  if [ ! -e "$candidate" ]; then
+    continue
+  fi
+  real="$(resolve_path "$candidate")"
+  case ":$seen:" in
+    *:"$real":*) continue ;;
+  esac
+  seen="$seen:$real"
+  copies=$((copies + 1))
+done
+IFS=$oldifs
+if [ "$copies" -gt 1 ]; then
+  printf 'Warning: more than one ntxm-remote is on PATH. doctor lists every copy.\n' >&2
 fi
 
 cat <<EOF
