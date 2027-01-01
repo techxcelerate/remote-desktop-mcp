@@ -18,6 +18,10 @@ With the gateway running and your token configured, a connected AI can run shell
 
 This repository hosts releases and documentation. It does not contain the product source code.
 
+## Demo
+
+https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52
+
 ## Screenshots
 
 The GUI is Windows-only. Linux uses the command-line interface.
