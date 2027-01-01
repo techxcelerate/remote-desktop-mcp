@@ -1,5 +1,9 @@
 # NTXM Remote Desktop MCP
 
+<a href="https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52"><img src="screenshots/launch.gif" width="100%" alt="NTXM Remote Desktop MCP launch video"></a>
+
+<p align="center"><a href="https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52">▶ Watch the full launch video (2:15, with sound)</a></p>
+
 <div align="center">
 
 **v1.0.2** · Windows 10/11 and Linux servers (x86_64) · Free to use
@@ -17,10 +21,6 @@ NTXM Remote Desktop MCP turns a **Windows PC** or a **Linux server** into a remo
 With the gateway running and your token configured, a connected AI can run shell commands, read and write files, and—on Windows—control the desktop (screen, mouse, keyboard, windows, clipboard, UI automation). The gateway runs on your machine, requires your bearer token on every call, and can be stopped at any time.
 
 This repository hosts releases and documentation. It does not contain the product source code.
-
-## Demo
-
-https://github.com/user-attachments/assets/2273b385-8849-4af9-a9c2-78fff9f47e52
 
 ## Screenshots
 
