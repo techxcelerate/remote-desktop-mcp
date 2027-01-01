@@ -2,9 +2,9 @@
 
 <div align="center">
 
-**v1.0.2** · Windows 10 and 11 (64-bit) · Free to use
+**v1.0.2** · Windows 10/11 and Linux servers (x86_64) · Free to use
 
-[Download for Windows](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) · [Latest release](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest) · [ntxm.org](https://www.ntxm.org)
+[Windows installer](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) · [Linux install script](#linux-server-ubuntu--debian) · [Latest release](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest) · [ntxm.org](https://www.ntxm.org)
 
 </div>
 
@@ -12,94 +12,95 @@
 
 ## What it is
 
-NTXM Remote Desktop MCP turns your Windows PC into a remote MCP server. MCP (Model Context Protocol) is a standard way for AI assistants to connect to tools.
+NTXM Remote Desktop MCP turns a **Windows PC** or a **Linux server** into a remote MCP server. MCP (Model Context Protocol) is a standard way for AI assistants to connect to tools.
 
-With the app installed and running, a connected AI can see your screen, click, type, run commands, read and write files, open apps, and watch for events. The gateway runs on your PC, requires your token, and can be stopped at any time.
+With the gateway running and your token configured, a connected AI can run shell commands, read and write files, and—on Windows—control the desktop (screen, mouse, keyboard, windows, clipboard, UI automation). The gateway runs on your machine, requires your bearer token on every call, and can be stopped at any time.
 
 This repository hosts releases and documentation. It does not contain the product source code.
 
 ## Screenshots
 
+The GUI is Windows-only. Linux uses the command-line interface.
+
 <p align="center">
   <img src="screenshots/system-check.png" alt="NTXM Remote Desktop MCP — System check" width="100%" />
   <br />
-  <em>System check</em>
+  <em>System check (Windows app)</em>
 </p>
 
 <p align="center">
   <img src="screenshots/connect-your-ai.png" alt="NTXM Remote Desktop MCP — Connect your AI" width="100%" />
   <br />
-  <em>Connect your AI</em>
+  <em>Connect your AI (Windows app)</em>
 </p>
 
-## Features
+## Supported platforms
 
-Version 1.0.2 includes 38 tools.
+| Platform | Role | Install artifact | Details |
+| -------- | ---- | ---------------- | ------- |
+| **Windows 10/11** (64-bit) | GUI app + CLI; full desktop control | [`NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe`](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) | [Two ways to install](#install-on-windows) |
+| **Linux x86_64** (Ubuntu 22.04/24.04, Debian 12) | CLI only; headless server | [`install.sh`](./install.sh) or [`ntxm-remote_1.0.2-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote_1.0.2-1_amd64.deb) or [`ntxm-remote-linux-x86_64.tar.gz`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote-linux-x86_64.tar.gz) | [Linux server](#linux-server-ubuntu--debian) |
 
-### See the desktop
-- Take a screenshot of the full screen, one monitor, all monitors, or one window
-- Crop a region of the screen
-- Observe: get a screenshot, the foreground window, and the accessibility tree in one call
-- Read UI elements, tables, and text from apps
+ARM64 Linux builds: coming soon.
 
-### Use mouse and keyboard
-- Move, click, double-click, right-click, drag, and scroll
-- Type text, press keys, and use shortcuts
-- Click and type into named UI elements or at screen positions
-- Select options in dropdowns, lists, and tabs
-- Run action sequences of up to 16 steps in one request, with a report of how many completed
+## Features and tools
 
-### Windows and apps
-- List, focus, minimise, maximise, restore, and close windows
-- Open apps by name, path, URL, or Start menu search
-- List and end running processes
-- Wait for a UI element to appear or change
+Version 1.0.2 includes 38 tools on Windows. Linux exposes a smaller CLI-focused set (see below).
 
-### Terminal
-- Run PowerShell commands as the signed-in user
-- Run CMD commands
-- Commands run with normal user rights, not as administrator
+### On both Windows and Linux
 
-### Files
-- List folders, read text files, and write text files
-- Keep a `.bak` backup when overwriting a file
-- Quarantine a file by renaming it, with a recovery path
-- Open and save files through app dialogs
+- **Shell:** PowerShell and CMD on Windows; `bash` on Linux (`terminal.shell` / terminal tools)
+- **Files:** list folders, read and write text files, quarantine by rename (with a recovery path)
+- **Gateway:** bearer token on every call; regenerate token; `gateway` start/stop/status/test
+- **Network:** Tailscale install/login, Funnel public HTTPS MCP URL, publish/unpublish
+- **Autostart:** start gateway in the background after sign-in (Windows) or via systemd (Linux)
+- **Processes:** list and end processes
 
-### Clipboard
-- Read, set, and clear the clipboard
+### Windows only (desktop session)
 
-### Watch events
-- Subscribe to desktop events for an app or window: notifications, foreground changes, and UI changes
-- Long-poll for new events and resume after reconnecting
-- Check watcher health
+- Screenshots (full screen, monitor, window), crop, observe (screenshot + foreground window + accessibility tree)
+- Mouse and keyboard (click, drag, scroll, shortcuts, UI-targeted input)
+- Windows: list, focus, minimise, maximise, restore, close; open apps by name, path, URL, or Start search
+- Clipboard read/set/clear
+- UI Automation: read elements, tables, text; select controls; action sequences; wait for UI changes
+- File open/save through app dialogs
+- Watch desktop events (notifications, foreground/UI changes) with long-poll
+
+### Linux extras (no desktop tools)
+
+- **Files:** `files.mkdir`, `files.move`, `files.copy`, `files.delete`, `files.search`
+- **System:** `system.info`, `service.status`
+
+Desktop tools (screenshot, mouse, keyboard, windows, clipboard, UI automation, watch events) are not available on Linux.
 
 ## How it works
 
 ```text
-Your PC
-  NTXM Remote Desktop MCP app
+Your machine (Windows PC or Linux server)
+  NTXM Remote Desktop MCP (app on Windows, CLI on Linux)
     Gateway (port 8766, bearer token)
-      Desktop engine (Windows MCP helper)
-      Terminal, files, screenshot, mouse, keyboard
+      Terminal and files (both platforms)
+      Desktop engine on Windows only
     Tailscale (private network + public Funnel address)
-    OpenSSH Server (optional, for direct SSH)
+    OpenSSH Server on Windows (optional, for direct SSH)
 
 Online AI client
   Connects to your public MCP address with your token
   Calls tools, gets results back
 ```
 
-1. Install the app with the setup wizard or from the command line.
-2. Setup checks each part: system, Tailscale, Tailscale login, OpenSSH, desktop engine, gateway, public access, autostart, and dashboard.
-3. The gateway starts on port 8766 and requires a bearer token for every call.
-4. Public access uses Tailscale Funnel, so the AI can reach your PC from outside your network without opening router ports.
-5. Copy the address and token, or the ready-made setup prompt, into your AI client.
-6. The AI calls tools. Every tool call appears in the live dashboard log.
+1. Install for your platform (Windows wizard/CLI or Linux script/package).
+2. On Windows, setup checks system, Tailscale, OpenSSH, desktop engine, gateway, public access, autostart, and dashboard. On Linux, use `ntxm-remote setup` and the commands in [Linux server](#linux-server-ubuntu--debian).
+3. The gateway listens on port 8766 and requires a bearer token for every call.
+4. Public access uses Tailscale Funnel so the AI can reach your machine from outside your network without opening router ports.
+5. Copy the MCP URL and token (or the ready-made setup prompt on Windows) into your AI client.
+6. The AI calls tools. On Windows, tool calls appear in the live dashboard log.
 
-Closing the app window leaves the gateway running. **Stop gateway** stops it for the current session. Autostart can start the gateway in the background when you sign in to Windows, reusing the same public address and token.
+On Windows, closing the app window leaves the gateway running. **Stop gateway** stops it for the current session. Autostart can start the gateway when you sign in, reusing the same public address and token when configured.
 
-## Two ways to install
+On Linux, use `ntxm-remote service install` for a systemd unit on boot, or `autostart` for user-level startup—see [Linux server](#linux-server-ubuntu--debian).
+
+## Install on Windows
 
 Download [`NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe`](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest/download/NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe) ([latest release](https://github.com/techxcelerate/remote-desktop-mcp/releases/latest)). A normal install does not need administrator rights. The same file installs the app either way.
 
@@ -145,7 +146,7 @@ $cli = "$env:LOCALAPPDATA\Programs\NTXM Remote Desktop MCP\ntxm-remote.exe"
 
 `gateway serve` runs the gateway in the foreground. `connection` shows the address without the token. Add `--show-token` only when you need to copy it.
 
-SHA-256 for version 1.0.2:
+SHA-256 for `NTXM-Remote-Desktop-MCP-Setup-1.0.2-x64.exe`:
 
 ```text
 8666dfc26958d44435cfeacccd77c333db70cf5cba96f3b2a697ae6d841d9558
@@ -159,7 +160,7 @@ Install with:
 curl -fsSL https://raw.githubusercontent.com/techxcelerate/remote-desktop-mcp/main/install.sh | sh
 ```
 
-(x86_64). Or download [`ntxm-remote_1.0.2-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote_1.0.2-1_amd64.deb) from the [v1.0.2](https://github.com/techxcelerate/remote-desktop-mcp/releases/tag/v1.0.2) release and run `sudo apt install ./ntxm-remote_1.0.2-1_amd64.deb`. ARM64 (aarch64) build: coming soon.
+(x86_64). Or download [`ntxm-remote_1.0.2-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote_1.0.2-1_amd64.deb) from the [v1.0.2](https://github.com/techxcelerate/remote-desktop-mcp/releases/tag/v1.0.2) release and run `sudo apt install ./ntxm-remote_1.0.2-1_amd64.deb`. Or use [`ntxm-remote-linux-x86_64.tar.gz`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote-linux-x86_64.tar.gz) from the same release. ARM64 (aarch64) build: coming soon.
 
 The Linux server runs from the command line only (no screen required). Quick start:
 
@@ -182,54 +183,55 @@ sudo ntxm-remote service install --system --as $USER
 
 Other commands: `gateway status`, `gateway test`, `gateway stop`, token regenerate, `autostart on` / `autostart off`, `network status`, `network logout`, `network unpublish`, and `doctor`.
 
-**Tools on Linux:** `terminal.shell` (bash); `files.list`, `files.read`, `files.write`, `files.search`, `files.mkdir`, `files.move`, `files.copy`, `files.delete`, `files.quarantine`; `process.list`, `process.kill`; `system.info`; `service.status`. Desktop tools (screenshot, mouse, keyboard, windows) are Windows only.
+**Tools on Linux:** `terminal.shell` (bash); `files.list`, `files.read`, `files.write`, `files.search`, `files.mkdir`, `files.move`, `files.copy`, `files.delete`, `files.quarantine`; `process.list`, `process.kill`; `system.info`; `service.status`. Desktop tools (screenshot, mouse, keyboard, windows, clipboard, UI automation) are Windows only.
 
 Connect your AI the same way as on Windows: Streamable HTTP MCP URL plus bearer token.
 
 ## Connect your AI
 
-1. Start the gateway and enable **Public access**.
-2. Open **Connect your AI** and select your client.
-3. Copy the setup prompt, or copy the address and bearer token separately.
+1. Start the gateway and enable public access (`Public access` in the Windows app, or `ntxm-remote network publish` on Linux).
+2. On Windows, open **Connect your AI** and select your client. On Linux, run `ntxm-remote connection --show-token`.
+3. Copy the setup prompt (Windows) or the MCP URL and bearer token.
 4. Paste into your AI client's connector settings.
 
-Keep the token private. Anyone with the address and token can use your desktop through the tools. Use **Regenerate** to create a new token.
+Keep the token private. Anyone with the address and token can use your machine through the tools allowed on that platform. Use **Regenerate** (Windows) or the token regenerate command (Linux) to create a new token.
 
 ## Use cases
 
-- **Desktop tasks:** open apps, fill in forms, check results, and fix errors.
-- **Development:** read project files, run builds and tests in PowerShell, and use your editor or IDE.
-- **App testing:** launch desktop apps, interact with controls, and report bugs with screenshots.
-- **Repetitive work:** copy between apps, fill in forms, and organise files.
+- **Desktop tasks (Windows):** open apps, fill in forms, check results, and fix errors.
+- **Servers (Linux):** run commands, inspect logs, manage files, and check service state on a headless host.
+- **Development:** read project files and run builds and tests in PowerShell (Windows) or bash (Linux).
+- **App testing (Windows):** launch desktop apps, interact with controls, and report bugs with screenshots.
+- **Repetitive work (Windows):** copy between apps, fill in forms, and organise files.
 - **Support:** let a trusted AI check settings, run diagnostic commands, and fix problems.
-- **Monitoring:** subscribe to notifications and window changes instead of checking manually.
-- **Browser tasks:** work in your browser with your existing sign-ins.
-- **Files and data:** find files, read documents and logs, write reports, and move text through the clipboard.
+- **Monitoring (Windows):** subscribe to notifications and window changes instead of checking manually.
+- **Browser tasks (Windows):** work in your browser with your existing sign-ins.
+- **Files and data:** find files, read documents and logs, write reports; on Windows, move text through the clipboard.
 
 ## Safety and privacy
 
-- No telemetry. The app does not send tool activity to ntxm.org.
+- No telemetry. The software does not send tool activity to ntxm.org.
 - Every call requires your bearer token.
-- Tools run as the signed-in Windows user, with normal rights, not as administrator.
-- Settings stay on your PC in `%APPDATA%\NTXMRemoteDesktopMCP`.
+- Tools run as the configured user (signed-in Windows user or the Linux user you pass to `service install`), with normal rights—not as administrator/root unless you explicitly run elevated commands yourself.
+- Settings stay on your machine (Windows: `%APPDATA%\NTXMRemoteDesktopMCP`; Linux: user configuration alongside the CLI).
 - You can stop the gateway at any time. Stopping it ends the connection.
-- Only connect AI clients you trust. A connected AI can do anything the tools allow, including running commands and reading files.
+- Only connect AI clients you trust. A connected AI can do anything the tools allow on that platform, including running commands and reading files.
 - Do not share your token publicly or in screenshots, or with people you do not trust.
 
 ## Requirements
 
-- Windows 10 or Windows 11, 64-bit
+- **Windows:** Windows 10 or Windows 11, 64-bit; signed-in user session for desktop tools
+- **Linux:** x86_64 server on Ubuntu 22.04, Ubuntu 24.04, or Debian 12; SSH/shell access for setup
 - Internet connection for Tailscale and public access
 - An AI client that supports remote MCP connectors
 - A Tailscale account for login and the Funnel public address
-- Optional: OpenSSH Server for direct SSH access
+- Optional on Windows: OpenSSH Server for direct SSH access
 
 ## Limits
 
-- The PC must be on and signed in, and the gateway must be running.
-- Desktop tools work in the signed-in user's session. They do not control the lock screen or other users' sessions.
-- Some apps and protected screens may block automation or screenshots.
-- Event watching depends on Windows notifications and accessibility events. Background apps may not always report events.
+- The machine must be running and the gateway must be active. Windows desktop tools need an interactive signed-in session; they do not control the lock screen or other users' sessions. Linux has no desktop automation.
+- Some Windows apps and protected screens may block automation or screenshots.
+- Event watching (Windows) depends on notifications and accessibility events; background apps may not always report events.
 - Speed depends on your internet connection and the AI client.
 
 ## License
