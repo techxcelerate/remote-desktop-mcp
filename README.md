@@ -151,6 +151,41 @@ SHA-256 for version 1.0.2:
 8666dfc26958d44435cfeacccd77c333db70cf5cba96f3b2a697ae6d841d9558
 ```
 
+## Linux server (Ubuntu / Debian)
+
+Install with:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/techxcelerate/remote-desktop-mcp/main/install.sh | sh
+```
+
+(x86_64). Or download [`ntxm-remote_1.0.2-1_amd64.deb`](https://github.com/techxcelerate/remote-desktop-mcp/releases/download/v1.0.2/ntxm-remote_1.0.2-1_amd64.deb) from the [v1.0.2](https://github.com/techxcelerate/remote-desktop-mcp/releases/tag/v1.0.2) release and run `sudo apt install ./ntxm-remote_1.0.2-1_amd64.deb`. ARM64 (aarch64) build: coming soon.
+
+The Linux server runs from the command line only (no screen required). Quick start:
+
+```sh
+ntxm-remote setup
+ntxm-remote gateway start
+ntxm-remote network install
+ntxm-remote network login
+```
+
+`network login` prints a Tailscale link to open on any device. Or use `ntxm-remote network login --auth-key-file key.txt` with a Tailscale auth key (no browser). Then:
+
+```sh
+ntxm-remote network publish
+ntxm-remote connection --show-token
+sudo ntxm-remote service install --system --as $USER
+```
+
+`network publish` exposes a public HTTPS MCP URL via Tailscale Funnel. A new URL can take 2–3 minutes before HTTPS answers. `service install` starts the gateway on boot via systemd.
+
+Other commands: `gateway status`, `gateway test`, `gateway stop`, token regenerate, `autostart on` / `autostart off`, `network status`, `network logout`, `network unpublish`, and `doctor`.
+
+**Tools on Linux:** `terminal.shell` (bash); `files.list`, `files.read`, `files.write`, `files.search`, `files.mkdir`, `files.move`, `files.copy`, `files.delete`, `files.quarantine`; `process.list`, `process.kill`; `system.info`; `service.status`. Desktop tools (screenshot, mouse, keyboard, windows) are Windows only.
+
+Connect your AI the same way as on Windows: Streamable HTTP MCP URL plus bearer token.
+
 ## Connect your AI
 
 1. Start the gateway and enable **Public access**.
